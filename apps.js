@@ -21,6 +21,8 @@ letras.forEach(function(boton) {
         descripcion.textContent =
             "Aprende cómo realizar la seña de la letra " + letra + ".";
 
+       imagen.src = letra + ".jpg";
+       
         if (letrasConVideo.includes(letra)) {
 
     imagen.style.display = "none";
