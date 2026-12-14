@@ -7,7 +7,6 @@ const titulo = document.querySelector("#letra-seleccionada");
 const descripcion = document.querySelector("#descripcion");
 const imagen = document.querySelector("#imagen-letra");
 const video = document.querySelector("#video-letra");
-
 const letrasConVideo = ["J", "Ñ", "P", "Q", "X", "Z"];
 
 letras.forEach(function(boton) {
