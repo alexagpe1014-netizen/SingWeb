@@ -21,7 +21,24 @@ letras.forEach(function(boton) {
         descripcion.textContent =
             "Aprende cómo realizar la seña de la letra " + letra + ".";
 
-        imagen.src = letra + ".jpg";
+        if (letrasConVideo.includes(letra)) {
+
+    imagen.style.display = "none";
+    video.style.display = "block";
+
+    video.src = "videos/" + letra + ".mp4";
+    video.load();
+
+} else {
+
+    video.pause();
+    video.removeAttribute("src");
+    video.style.display = "none";
+
+    imagen.style.display = "block";
+    imagen.src = letra + ".jpg";
+
+}
 
     });
 
