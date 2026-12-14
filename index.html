@@ -90,12 +90,13 @@
 
     <h2>Aprende el alfabeto LSM </h2>
 
+    <div id="pantalla-alfabeto"></div>
+   
     <p>
         Selecciona una letra para comenzar
         a conocer el alfabeto manual mexicano.
     </p>
 
-    <div class="alfabeto">
 
      <button class="letra" data-letra="A">A</button>
      <button class="letra" data-letra="B">B</button>
@@ -125,34 +126,49 @@
      <button class="letra" data-letra="Y">Y</button>
      <button class="letra" data-letra="Z">Z</button>
 
+     </div>
+
+    <div id="pantalla-aprendizaje" style="display: none;">
+
+    <button id="volver">← Volver al abecedario</button>
+
     <div id="detalle-letra">
 
-    <h2>Selecciona una letra</h2>
+        
+        <p id="letra-seleccionada">
+            Aquí aparecerá tu letra.
+        </p>
 
-    <p id="letra-seleccionada">
-        Aquí aparecerá tu letra.
-    </p>
+        <img id="imagen-letra"
+             src=""
+             alt="Seña de la letra seleccionada"
+             width="200">
 
-    <p id="descripcion">
-        Selecciona una letra del alfabeto
-        para comenzar a aprender.
-    </p>
+        <p id="descripcion">
+            Aquí aparecerá la descripción.
+        </p>
+
+       
+  
+    </div>
 
 </div>
-
-    <p>
-        El alfabeto manual sirve para deletrear
-        nombres y palabras.
-    </p>
-
-    <a href="https://biblio.uabcs.mx/recursosedu/lsm/"
-       target="_blank">
-       Consultar imágenes y videos del alfabeto LSM
-    </a>
-
+    
 </section>
 
-    <section id="practica">
-        <h2>Practica lo aprendido>
-    </section>
-<script src="app.js"></script>
+<script src="apps.js"></script>
+
+</body>
+</html>
+
+     
+    
+  
+
+    
+
+    
+
+      
+
+       
