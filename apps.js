@@ -58,4 +58,71 @@ volver.addEventListener("click", function() {
 
 });
 
-       
+// CÁMARAS DE SEÑACONECTA
+
+const camara = document.querySelector("#camara");
+const iniciarCamara = document.querySelector("#iniciar-camara");
+const camaraTrasera = document.querySelector("#camara-trasera");
+const detenerCamara = document.querySelector("#detener-camara");
+const estadoCamara = document.querySelector("#estado-camara");
+
+let flujoCamara = null;
+
+async function activarCamara(tipo) {
+
+    try {
+
+        if (flujoCamara) {
+            flujoCamara.getTracks().forEach(function(pista) {
+                pista.stop();
+            });
+        }
+
+        flujoCamara = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: { ideal: tipo }
+            },
+            audio: false
+        });
+
+        camara.srcObject = flujoCamara;
+
+        estadoCamara.textContent =
+            tipo === "user"
+            ? "Cámara frontal activada."
+            : "Cámara trasera activada.";
+
+    } catch (error) {
+
+        estadoCamara.textContent =
+            "No se pudo activar la cámara. Revisa los permisos.";
+
+        flujoCamara = null;
+
+    }
+
+}
+
+iniciarCamara.addEventListener("click", function() {
+    activarCamara("user");
+});
+
+camaraTrasera.addEventListener("click", function() {
+    activarCamara("environment");
+});
+
+detenerCamara.addEventListener("click", function() {
+
+    if (flujoCamara) {
+        flujoCamara.getTracks().forEach(function(pista) {
+            pista.stop();
+        });
+
+        flujoCamara = null;
+    }
+
+    camara.srcObject = null;
+
+    estadoCamara.textContent = "Cámara desactivada.";
+
+});       
