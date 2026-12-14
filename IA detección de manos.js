@@ -32,10 +32,10 @@ async function iniciarDeteccion() {
 
         detectarManos();
 
-    } catch (error) {
-        console.error(error);
-        estado.textContent = "No se pudo cargar la IA. Revisa tu conexión.";
-    }
+  } catch (error) {
+    console.error("ERROR DE IA:", error);
+    estado.textContent = "Error: " + error.message;
+}
 }
 
 function detectarManos() {
